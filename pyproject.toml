@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=77.0.0",
+            "setuptools_scm[toml]>=6.2",
+            "wheel"]
+build-backend = 'setuptools.build_meta'
+
+[project]
+name = "gdctb_mosaic"
+description = "A Python package to process and analyze data from the gdctb mosaic instrument."
+readme = "README.rst"
+dynamic = ["version"]
+authors = [{name = "Andrew Robbertz", email="andrew.l.robbertz@nasa.gov"}]
+license = "Apache-2.0"
+license-files = ["LICENSE.rst"]
+requires-python = ">=3.12"
+keywords = ["nasa mission", "space weather"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.8",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+  'astropy>=4.1.0',
+  'numpy>=1.16.0',
+  'swxsoc @ git+https://github.com/swxsoc/swxsoc.git@main',
+]
+
+[project.optional-dependencies]
+dev = [
+  "gdctb_mosaic[docs,test,style]"
+]
+
+docs = [
+  'sphinx',
+  'sphinx-automodapi',
+  'pydata-sphinx-theme',
+]
+
+test = [
+  'pytest',
+  'pytest-astropy',
+  'pytest-cov',
+  'coverage[toml]'
+]
+
+style = ['ruff']
+
+[tool.setuptools.package-data]
+"gdctb_mosaic.data" = ["**"]
+
+[tool.setuptools.packages.find]
+include = ["gdctb_mosaic**"]
+
+[tool.setuptools_scm]
+write_to = "gdctb_mosaic/_version.py"
+
+[tool.pytest.ini_options]
+testpaths = [
+   "gdctb_mosaic/tests",
+   "docs"
+]
+doctest_plus = "enabled"
+text_file_format = "rst"
+addopts = "--doctest-rst"
+
+[tool.coverage.run]
+omit = [
+  'gdctb_mosaic/__init*',
+  'gdctb_mosaic/conftest.py',
+  'gdctb_mosaic/*setup_package*',
+  'gdctb_mosaic/tests/*',
+  'gdctb_mosaic/*/tests/*',
+  'gdctb_mosaic/extern/*',
+  'gdctb_mosaic/version*',
+  '*/gdctb_mosaic/__init*',
+  '*/gdctb_mosaic/conftest.py',
+  '*/gdctb_mosaic/*setup_package*',
+  '*/gdctb_mosaic/tests/*',
+  '*/gdctb_mosaic/*/tests/*',
+  '*/gdctb_mosaic/extern/*',
+  '*/gdctb_mosaic/version*',
+]
+
